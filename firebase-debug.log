@@ -1,0 +1,182 @@
+[debug] [2025-11-21T06:39:09.627Z] ----------------------------------------------------------------------
+[debug] [2025-11-21T06:39:09.630Z] Command:       /home/ksd/.nvm/versions/node/v20.19.4/bin/node /home/ksd/.nvm/versions/node/v20.19.4/bin/firebase init
+[debug] [2025-11-21T06:39:09.630Z] CLI Version:   14.26.0
+[debug] [2025-11-21T06:39:09.631Z] Platform:      linux
+[debug] [2025-11-21T06:39:09.631Z] Node Version:  v20.19.4
+[debug] [2025-11-21T06:39:09.631Z] Time:          Fri Nov 21 2025 13:09:09 GMT+0630 (Myanmar Time)
+[debug] [2025-11-21T06:39:09.631Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  /home/ksd/e7_firebase
+
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[info] i  If you want to create a project in a Google Cloud organization or folder, please use "firebase projects:create" instead, and return to this command when you've created the project. 
+[debug] [2025-11-21T06:39:18.142Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-11-21T06:39:18.144Z] > authorizing via signed-in user (kyawsawdin@gmail.com)
+[debug] [2025-11-21T06:39:31.295Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:31.296Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:31.302Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1/projects:checkProjectId [none]
+[debug] [2025-11-21T06:39:31.303Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"proposedId":"e7gscal"}
+[debug] [2025-11-21T06:39:32.480Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1/projects:checkProjectId 200
+[debug] [2025-11-21T06:39:32.480Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"projectIdStatus":"PROJECT_ID_AVAILABLE","suggestedProjectId":"e7gscal"}
+[debug] [2025-11-21T06:39:38.441Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:38.441Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:38.443Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2025-11-21T06:39:38.443Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"e7gscal","name":"e7gscal"}
+[debug] [2025-11-21T06:39:40.321Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 200
+[debug] [2025-11-21T06:39:40.321Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"name":"operations/create_project.global.9000728609550416073"}
+[debug] [2025-11-21T06:39:40.325Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:40.325Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:40.326Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.9000728609550416073 [none]
+[debug] [2025-11-21T06:39:41.467Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.9000728609550416073 200
+[debug] [2025-11-21T06:39:41.468Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.9000728609550416073 {"name":"operations/create_project.global.9000728609550416073"}
+[debug] [2025-11-21T06:39:41.969Z] [Project Creation Poller] Retrying task index 0
+[debug] [2025-11-21T06:39:41.969Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:41.970Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:41.970Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.9000728609550416073 [none]
+[debug] [2025-11-21T06:39:42.362Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.9000728609550416073 200
+[debug] [2025-11-21T06:39:42.363Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.9000728609550416073 {"name":"operations/create_project.global.9000728609550416073","metadata":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.ProjectCreationStatus","gettable":true,"ready":true},"done":true,"response":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.Project","projectNumber":"1057996538814","projectId":"e7gscal","lifecycleState":"ACTIVE","name":"e7gscal","createTime":"2025-11-21T06:39:41.172805Z"}}
+[debug] [2025-11-21T06:39:42.367Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:42.367Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:42.368Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1beta1/projects/e7gscal:addFirebase [none]
+[debug] [2025-11-21T06:39:44.992Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1beta1/projects/e7gscal:addFirebase 200
+[debug] [2025-11-21T06:39:44.992Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/e7gscal:addFirebase {"name":"operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0"}
+[debug] [2025-11-21T06:39:44.993Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:44.993Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:44.993Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 [none]
+[debug] [2025-11-21T06:39:51.367Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 200
+[debug] [2025-11-21T06:39:51.367Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 {"name":"operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0"}
+[debug] [2025-11-21T06:39:51.868Z] [Add Firebase Poller] Retrying task index 0
+[debug] [2025-11-21T06:39:51.870Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:51.870Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:51.871Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 [none]
+[debug] [2025-11-21T06:39:52.465Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 200
+[debug] [2025-11-21T06:39:52.466Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 {"name":"operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0"}
+[debug] [2025-11-21T06:39:53.467Z] [Add Firebase Poller] Retrying task index 0
+[debug] [2025-11-21T06:39:53.467Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:53.467Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:53.468Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 [none]
+[debug] [2025-11-21T06:39:54.312Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 200
+[debug] [2025-11-21T06:39:54.312Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 {"name":"operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0"}
+[debug] [2025-11-21T06:39:56.312Z] [Add Firebase Poller] Retrying task index 0
+[debug] [2025-11-21T06:39:56.313Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:56.313Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:56.314Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 [none]
+[debug] [2025-11-21T06:39:56.891Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 200
+[debug] [2025-11-21T06:39:56.891Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0 {"name":"operations/workflows/NmQzNDQ5MjQtMTVmMy00NGI5LWEzOWUtNjY2YTM0MDk3MmM0","done":true,"response":{"@type":"type.googleapis.com/google.firebase.service.v1beta1.FirebaseProject","projectId":"e7gscal","projectNumber":"1057996538814","displayName":"e7gscal","name":"projects/e7gscal","resources":{"hostingSite":"e7gscal"}}}
+[info] 
+[info] 🎉🎉🎉 Your Firebase project is ready! 🎉🎉🎉
+[info] 
+[info] Project information:
+[info]    - Project ID: e7gscal
+[info]    - Project Name: e7gscal
+[info] 
+[info] Firebase console is available at
+[info] https://console.firebase.google.com/project/e7gscal/overview
+[info] 
+=== Hosting Setup
+[debug] [2025-11-21T06:39:56.902Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:56.902Z] Checked if tokens are valid: true, expires at: 1763710728321
+[debug] [2025-11-21T06:39:56.903Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/e7gscal [none]
+[debug] [2025-11-21T06:39:57.437Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/e7gscal 200
+[debug] [2025-11-21T06:39:57.437Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/e7gscal {"projectId":"e7gscal","projectNumber":"1057996538814","displayName":"e7gscal","name":"projects/e7gscal","resources":{"hostingSite":"e7gscal"},"state":"ACTIVE","etag":"1_bf19347a-bc67-4d08-bcdb-6c48f87d0fc0"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
+[info] 
+[info] i  Didn't detect a .git folder. Assuming /home/ksd/e7_firebase is the project root. 
+[info] i  Authorizing with GitHub to upload your service account to a GitHub repository's secrets store. 
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://github.com/login/oauth/authorize?client_id=89cf50f02ac6aaed3484&state=295852253&redirect_uri=http%3A%2F%2Flocalhost%3A9005&scope=read%3Auser%20repo%20public_repo
+[info] 
+[info] Waiting for authentication...
+[debug] [2025-11-21T06:41:28.917Z] >>> [apiv2][query] POST https://github.com/login/oauth/access_token [none]
+[debug] [2025-11-21T06:41:28.921Z] >>> [apiv2][body] POST https://github.com/login/oauth/access_token [stream]
+[debug] [2025-11-21T06:41:29.658Z] <<< [apiv2][status] POST https://github.com/login/oauth/access_token 200
+[debug] [2025-11-21T06:41:29.659Z] <<< [apiv2][body] POST https://github.com/login/oauth/access_token {"access_token":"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","token_type":"bearer","scope":"read:user,repo"}
+[debug] [2025-11-21T06:41:29.665Z] >>> [apiv2][query] GET https://api.github.com/user [none]
+[debug] [2025-11-21T06:41:30.846Z] <<< [apiv2][status] GET https://api.github.com/user 200
+[debug] [2025-11-21T06:41:30.846Z] <<< [apiv2][body] GET https://api.github.com/user {"login":"kyawsawdin","id":51472927,"node_id":"MDQ6VXNlcjUxNDcyOTI3","avatar_url":"https://avatars.githubusercontent.com/u/51472927?v=4","gravatar_id":"","url":"https://api.github.com/users/kyawsawdin","html_url":"https://github.com/kyawsawdin","followers_url":"https://api.github.com/users/kyawsawdin/followers","following_url":"https://api.github.com/users/kyawsawdin/following{/other_user}","gists_url":"https://api.github.com/users/kyawsawdin/gists{/gist_id}","starred_url":"https://api.github.com/users/kyawsawdin/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/kyawsawdin/subscriptions","organizations_url":"https://api.github.com/users/kyawsawdin/orgs","repos_url":"https://api.github.com/users/kyawsawdin/repos","events_url":"https://api.github.com/users/kyawsawdin/events{/privacy}","received_events_url":"https://api.github.com/users/kyawsawdin/received_events","type":"User","user_view_type":"private","site_admin":false,"name":"Kyaw Saw Din","company":null,"blog":"","location":null,"email":null,"hireable":null,"bio":"An idea is like a virus, it can consume all resources if not properly handled.","twitter_username":null,"notification_email":null,"public_repos":17,"public_gists":0,"followers":4,"following":2,"created_at":"2019-06-07T06:35:20Z","updated_at":"2025-09-13T00:20:44Z","private_gists":1,"total_private_repos":21,"owned_private_repos":21,"disk_usage":857413,"collaborators":3,"two_factor_authentication":false,"plan":{"name":"free","space":976562499,"collaborators":0,"private_repos":10000}}
+[info] 
+[info] ✔  Success! Logged into GitHub as kyawsawdin 
+[info] 
+[debug] [2025-11-21T06:41:57.835Z] >>> [apiv2][query] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key type=owner
+[debug] [2025-11-21T06:41:58.522Z] <<< [apiv2][status] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key 404
+[debug] [2025-11-21T06:41:58.523Z] <<< [apiv2][body] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key {"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/secrets#get-a-repository-public-key","status":"404"}
+[info] 
+[info] 
+[error] ⚠  The provided authorization cannot be used with this repository. If this repository is in an organization, did you remember to grant access? 
+[info] 
+[info] i  Action required: Visit this URL to ensure access has been granted to the appropriate organization(s) for the Firebase CLI GitHub OAuth App: 
+[info] https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+[info] 
+[debug] [2025-11-21T06:43:08.526Z] >>> [apiv2][query] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key type=owner
+[debug] [2025-11-21T06:43:09.387Z] <<< [apiv2][status] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key 404
+[debug] [2025-11-21T06:43:09.387Z] <<< [apiv2][body] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key {"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/secrets#get-a-repository-public-key","status":"404"}
+[info] 
+[info] 
+[error] ⚠  The provided authorization cannot be used with this repository. If this repository is in an organization, did you remember to grant access? 
+[info] 
+[info] i  Action required: Visit this URL to ensure access has been granted to the appropriate organization(s) for the Firebase CLI GitHub OAuth App: 
+[info] https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+[info] 
+[debug] [2025-11-21T06:43:15.763Z] >>> [apiv2][query] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key type=owner
+[debug] [2025-11-21T06:43:16.317Z] <<< [apiv2][status] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key 404
+[debug] [2025-11-21T06:43:16.317Z] <<< [apiv2][body] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key {"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/secrets#get-a-repository-public-key","status":"404"}
+[info] 
+[info] 
+[error] ⚠  The provided authorization cannot be used with this repository. If this repository is in an organization, did you remember to grant access? 
+[info] 
+[info] i  Action required: Visit this URL to ensure access has been granted to the appropriate organization(s) for the Firebase CLI GitHub OAuth App: 
+[info] https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+[info] 
+[debug] [2025-11-21T06:47:19.166Z] >>> [apiv2][query] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key type=owner
+[debug] [2025-11-21T06:47:19.962Z] <<< [apiv2][status] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key 404
+[debug] [2025-11-21T06:47:19.962Z] <<< [apiv2][body] GET https://api.github.com/repos/kyawsawdin/e7gscal/actions/secrets/public-key {"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/secrets#get-a-repository-public-key","status":"404"}
+[info] 
+[info] 
+[error] ⚠  The provided authorization cannot be used with this repository. If this repository is in an organization, did you remember to grant access? 
+[info] 
+[info] i  Action required: Visit this URL to ensure access has been granted to the appropriate organization(s) for the Firebase CLI GitHub OAuth App: 
+[info] https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+[info] 
+[debug] [2025-11-21T06:49:20.378Z] >>> [apiv2][query] GET https://api.github.com/repos/e7gscal/actions/secrets/public-key type=owner
+[debug] [2025-11-21T06:49:22.709Z] <<< [apiv2][status] GET https://api.github.com/repos/e7gscal/actions/secrets/public-key 404
+[debug] [2025-11-21T06:49:22.709Z] <<< [apiv2][body] GET https://api.github.com/repos/e7gscal/actions/secrets/public-key {"message":"Not Found","documentation_url":"https://docs.github.com/rest","status":"404"}
+[info] 
+[info] 
+[error] ⚠  The provided authorization cannot be used with this repository. If this repository is in an organization, did you remember to grant access? 
+[info] 
+[info] i  Action required: Visit this URL to ensure access has been granted to the appropriate organization(s) for the Firebase CLI GitHub OAuth App: 
+[info] https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+[info] 
+[debug] [2025-11-21T06:49:25.512Z] >>> [apiv2][query] GET https://api.github.com/repos//actions/secrets/public-key type=owner
+[debug] [2025-11-21T06:49:26.471Z] <<< [apiv2][status] GET https://api.github.com/repos//actions/secrets/public-key 404
+[debug] [2025-11-21T06:49:26.471Z] <<< [apiv2][body] GET https://api.github.com/repos//actions/secrets/public-key {"message":"Not Found","documentation_url":"https://docs.github.com/rest","status":"404"}
+[info] 
+[info] 
+[error] ⚠  The provided authorization cannot be used with this repository. If this repository is in an organization, did you remember to grant access? 
+[info] 
+[info] i  Action required: Visit this URL to ensure access has been granted to the appropriate organization(s) for the Firebase CLI GitHub OAuth App: 
+[info] https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+[info] 

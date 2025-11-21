@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E7 Gear Analyzer V2.9 (Status Tags)</title>
+    
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+        /* Styles from the original file - ensuring all content is included in index.html */
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f4f9; color: #333; }
+        h1 { color: #5a5a9e; border-bottom: 2px solid #5a5a9e; padding-bottom: 10px; margin-bottom: 20px; }
+        .section { background-color: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); margin-bottom: 20px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        select, input[type="number"], input[type="text"], button { 
+            padding: 8px; border-radius: 4px; border: 1px solid #ccc; width: 100%; box-sizing: border-box; margin-top: 5px; 
+            margin-bottom: 10px; /* Added spacing */
+        }
+        button {
+            background-color: #5a5a9e;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #434375;
+        }
+        
+        .output-container {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #e8e8ff;
+            border-radius: 8px;
+            border: 1px solid #a0a0d4;
+        }
+        
+        /* Specific output styling */
+        #output h2, #output h3 { color: #5a5a9e; margin-top: 10px; }
+        #output ul { list-style: none; padding-left: 0; }
+        #output ul li { background: #f0f0f0; margin-bottom: 5px; padding: 5px; border-radius: 4px; border-left: 5px solid #5a5a9e; }
+        
+        /* Recommendation Styling */
+        .recommendation {
+            font-size: 1.1em;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .recommendation.rec-godlike { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; } /* Green */
+        .recommendation.rec-excellent { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; } /* Yellow */
+        .recommendation.rec-good { background-color: #cce5ff; color: #004085; border: 1px solid #b8daff; } /* Blue */
+        .recommendation.rec-decent { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; } /* Reddish/Tough */
+
+        .mod-advice {
+            background-color: #ffe0b2;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #ff9800;
+        }
+        .mod-advice h3 { color: #ff9800; }
+        .mod-advice p { margin: 5px 0; }
+
+        .stat-tag {
+            display: inline-block;
+            padding: 2px 6px;
+            margin: 2px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+        .tag-offense { background-color: #ffccbc; color: #bf360c; }
+        .tag-defense { background-color: #bbdefb; color: #1565c0; }
+        .tag-utility { background-color: #c8e6c9; color: #2e7d32; }
+    </style>
+</head>
+<body>
+
+    <h1>E7 Gear Analyzer V2.9 (GS Calculator)</h1>
+
+    <div class="section">
+        <h2>Input Gear Stats</h2>
+        <label for="gearType">Gear Type:</label>
+        <select id="gearType" onchange="resetInputs()">
+            <option value="weapon">Weapon (ATK Main)</option>
+            <option value="helmet">Helmet (HP Main)</option>
+            <option value="armor">Armor (DEF Main)</option>
+            <option value="necklace">Necklace</option>
+            <option value="ring">Ring</option>
+            <option value="boot">Boot</option>
+        </select>
+
+        <label for="mainStat">Main Stat (Required for Necklace/Ring/Boot):</label>
+        <select id="mainStat" disabled>
+            <option value="none">N/A (Weapon/Helmet/Armor)</option>
+            <option value="atk">ATK%</option>
+            <option value="hp">HP%</option>
+            <option value="def">DEF%</option>
+            <option value="chc">Critical Hit Chance%</option>
+            <option value="chd">Critical Hit Damage%</option>
+            <option value="eff">Effectiveness%</option>
+            <option value="er">Effect Resistance%</option>
+            <option value="speed">Speed</option>
+            <option value="flat_atk">ATK (Flat)</option>
+            <option value="flat_hp">HP (Flat)</option>
+            <option value="flat_def">DEF (Flat)</option>
+        </select>
+        
+        <label for="enhLevel">Enhancement Level:</label>
+        <input type="number" id="enhLevel" value="15" min="0" max="15">
+
+        <h3>Substats</h3>
+        <div id="substats-container">
+            <label for="subStat1Name">Substat 1:</label>
+            <select id="subStat1Name" onchange="updateSubStatValue(1)">
+                <option value="">Select Stat</option>
+            </select>
+            <input type="number" id="subStat1Value" placeholder="Value" min="0">
+
+            <label for="subStat2Name">Substat 2:</label>
+            <select id="subStat2Name" onchange="updateSubStatValue(2)">
+                <option value="">Select Stat</option>
+            </select>
+            <input type="number" id="subStat2Value" placeholder="Value" min="0">
+
+            <label for="subStat3Name">Substat 3:</label>
+            <select id="subStat3Name" onchange="updateSubStatValue(3)">
+                <option value="">Select Stat</option>
+            </select>
+            <input type="number" id="subStat3Value" placeholder="Value" min="0">
+
+            <label for="subStat4Name">Substat 4:</label>
+            <select id="subStat4Name" onchange="updateSubStatValue(4)">
+                <option value="">Select Stat</option>
+            </select>
+            <input type="number" id="subStat4Value" placeholder="Value" min="0">
+        </div>
+        
+        <button onclick="calculateGS()">Calculate Gear Score & Analysis</button>
+    </div>
+
+    <div class="output-container">
+        <h2>Analysis Results</h2>
+        <div id="output">
+            <p>Enter gear details above and click "Calculate" to see the results.</p>
+        </div>
+    </div>
+
+
+    <script>
+        // --- DATA AND CONSTANTS ---
+
+        const STAT_WEIGHTS = {
+            // General scaling factor (used for all stats)
+            'base_scaling': 1.0, 
+            // GS Value per 1% or 1 flat Speed
+            'atk': 1.0, 'hp': 1.0, 'def': 1.0,
+            'chc': 1.5, 'chd': 1.0, 
+            'eff': 1.0, 'er': 1.0, 
+            'speed': 2.0, // Speed is highly weighted
+            'flat_atk': 1.0 / 3.46, // 1 GS per ~3.46 flat ATK (scaled from 8% value)
+            'flat_hp': 1.0 / 34.62, // 1 GS per ~34.62 flat HP (scaled from 8% value)
+            'flat_def': 1.0 / 2.77, // 1 GS per ~2.77 flat DEF (scaled from 8% value)
+        };
+
+        const STAT_NAMES = {
+            'atk': 'ATK%', 'hp': 'HP%', 'def': 'DEF%',
+            'chc': 'Crit Chance%', 'chd': 'Crit Damage%', 
+            'eff': 'Effectiveness%', 'er': 'Eff Resistance%', 
+            'speed': 'Speed',
+            'flat_atk': 'ATK (Flat)', 'flat_hp': 'HP (Flat)', 'flat_def': 'DEF (Flat)',
+        };
+
+        // Base max roll percentage for L85
+        const BASE_MAX_ROLL = 8; 
+
+        // Gear Score Tiers (based on maximum potential rolls)
+        const TIER_THRESHOLDS = {
+            TOP_END_L85: 70,    // Reforge-worthy, potentially perfect
+            GREAT_L85: 60,      // Excellent, high rolls
+            GOOD_L85: 55,       // Solid, worth keeping
+            DECENT_L85: 50,     // Usable, good for off-pieces
+            MINIMUM_L85: 45     // Minimum usable threshold
+        };
+        
+        // Stat groups for analysis
+        const OFFENSE_STATS = ['atk', 'chc', 'chd', 'flat_atk'];
+        const DEFENSE_STATS = ['hp', 'def', 'er', 'flat_hp', 'flat_def'];
+        const UTILITY_STATS = ['speed', 'eff'];
+
+
+        // --- UI SETUP FUNCTIONS ---
+
+        function getStatList() {
+            return Object.keys(STAT_NAMES).map(key => ({
+                value: key,
+                text: STAT_NAMES[key]
+            }));
+        }
+
+        function populateSubStatSelects() {
+            const list = getStatList();
+            for (let i = 1; i <= 4; i++) {
+                const select = document.getElementById(`subStat${i}Name`);
+                select.innerHTML = '<option value="">Select Stat</option>';
+                list.forEach(stat => {
+                    const option = document.createElement('option');
+                    option.value = stat.value;
+                    option.textContent = stat.text;
+                    select.appendChild(option);
+                });
+            }
+        }
+        
+        function populateMainStatSelect() {
+             const select = document.getElementById('mainStat');
+             const list = [
+                { value: 'none', text: 'N/A (Weapon/Helmet/Armor)' },
+                { value: 'atk', text: 'ATK%' }, { value: 'hp', text: 'HP%' }, { value: 'def', text: 'DEF%' },
+                { value: 'chc', text: 'Critical Hit Chance%' }, { value: 'chd', text: 'Critical Hit Damage%' },
+                { value: 'eff', text: 'Effectiveness%' }, { value: 'er', text: 'Effect Resistance%' },
+                { value: 'speed', text: 'Speed' },
+                { value: 'flat_atk', text: 'ATK (Flat)' }, { value: 'flat_hp', text: 'HP (Flat)' }, { value: 'flat_def', text: 'DEF (Flat)' },
+             ];
+             select.innerHTML = '';
+             list.forEach(stat => {
+                const option = document.createElement('option');
+                option.value = stat.value;
+                option.textContent = stat.text;
+                select.appendChild(option);
+            });
+        }
+
+
+        function resetInputs() {
+            const gearType = document.getElementById('gearType').value;
+            const mainStatSelect = document.getElementById('mainStat');
+
+            // Reset main stat
+            mainStatSelect.value = 'none';
+
+            // Enable/disable main stat based on gear type
+            if (['necklace', 'ring', 'boot'].includes(gearType)) {
+                mainStatSelect.disabled = false;
+            } else {
+                mainStatSelect.disabled = true;
+            }
+            
+            // Reset substats
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`subStat${i}Name`).value = '';
+                document.getElementById(`subStat${i}Value`).value = '';
+            }
+        }
+        
+        function updateSubStatValue(index) {
+            const nameSelect = document.getElementById(`subStat${index}Name`);
+            const valueInput = document.getElementById(`subStat${index}Value`);
+            
+            // Heuristic to set a default value or clear based on selection
+            if (nameSelect.value === '') {
+                valueInput.value = '';
+                valueInput.placeholder = 'Value';
+            } else if (valueInput.value === '') {
+                // Set a sensible default for quick testing
+                if (nameSelect.value === 'speed') {
+                     valueInput.value = 4;
+                } else if (nameSelect.value.startsWith('flat_')) {
+                     valueInput.value = 100;
+                } else {
+                     valueInput.value = 6;
+                }
+            }
+        }
+        
+        // Initialize UI on load
+        window.onload = function() {
+            populateSubStatSelects();
+            populateMainStatSelect();
+            resetInputs(); // Ensure initial state is correct
+        };
+
+        // --- CORE LOGIC ---
+
+        /**
+         * Calculates the total Gear Score for the given stats.
+         * The Gear Score is calculated using the L85 equivalent max roll base (8% or 4 Speed).
+         * @param {Object} stats - Object containing raw stat values (e.g., { atk: 12, speed: 4, ... })
+         * @returns {number} The calculated Gear Score (GS)
+         */
+        function calculateGearScoreValue(stats) {
+            let totalGS = 0;
+            
+            for (const stat in stats) {
+                if (stats[stat] > 0) {
+                    const value = stats[stat];
+                    const weight = STAT_WEIGHTS[stat] || 0; // Get the GS weight
+                    
+                    // The calculation is (Roll Value) * Weight
+                    // Since the weights are already scaled to the max roll value, we just multiply the raw value by the weight.
+                    totalGS += value * weight;
+                }
+            }
+            
+            return totalGS;
+        }
+
+        /**
+         * Determines the stat tag (Offense, Defense, Utility) for a given stat key.
+         * @param {string} statKey - The key of the stat (e.g., 'atk', 'hp', 'speed')
+         * @returns {string} The tag class
+         */
+        function getStatTag(statKey) {
+            if (OFFENSE_STATS.includes(statKey)) return 'tag-offense';
+            if (DEFENSE_STATS.includes(statKey)) return 'tag-defense';
+            if (UTILITY_STATS.includes(statKey)) return 'tag-utility';
+            return '';
+        }
+
+        /**
+         * Provides advice on Modification Stones based on gear analysis.
+         * @param {string} mainStat - The main stat key.
+         * @param {Object} rawStats - Raw substat values.
+         * @param {boolean} isOffenseDominant - If the gear leans heavily towards offense.
+         * @returns {Object | null} Advice object or null if no advice needed.
+         */
+        function getModificationAdvice(mainStat, rawStats, isOffenseDominant) {
+            const substatKeys = Object.keys(rawStats).filter(key => rawStats[key] > 0);
+            
+            if (substatKeys.length < 4) {
+                // Not enough substats to modify
+                return null;
+            }
+
+            // 1. Identify the lowest-value stat (by GS contribution) for removal
+            let lowestGS = Infinity;
+            let statToRemove = null;
+            
+            substatKeys.forEach(key => {
+                const gsValue = rawStats[key] * STAT_WEIGHTS[key];
+                if (gsValue < lowestGS) {
+                    lowestGS = gsValue;
+                    statToRemove = key;
+                }
+            });
+            
+            if (!statToRemove) return null; // Should not happen
+
+            // 2. Determine the target replacement stat
+            let targetReplace = '';
+            
+            // Prioritize replacement based on the gear's primary affinity
+            if (isOffenseDominant) {
+                // Prioritize Speed > Crit > Atk%
+                if (!substatKeys.includes('speed')) targetReplace = 'Speed';
+                else if (!substatKeys.includes('chc')) targetReplace = 'Crit Chance%';
+                else if (!substatKeys.includes('chd')) targetReplace = 'Crit Damage%';
+                else targetReplace = 'ATK%'; // Fallback
+            } else {
+                // Prioritize Speed > HP% > Eff Resistance%
+                if (!substatKeys.includes('speed')) targetReplace = 'Speed';
+                else if (!substatKeys.includes('hp')) targetReplace = 'HP%';
+                else if (!substatKeys.includes('er')) targetReplace = 'Eff Resistance%';
+                else targetReplace = 'DEF%'; // Fallback
+            }
+            
+            // If the target replacement stat is already the one to be removed, find a secondary target
+            if (targetReplace && targetReplace.toLowerCase().includes(statToRemove.replace('flat_', ''))) {
+                 if (isOffenseDominant) {
+                     targetReplace = 'Crit Damage%'; // Secondary offense
+                 } else {
+                     targetReplace = 'HP%'; // Secondary defense
+                 }
+            }
+
+            // Ensure the replacement stat is not the main stat
+            if (mainStat && targetReplace.toLowerCase().includes(mainStat.replace('flat_', ''))) {
+                // This is a complex heuristic, but for simplicity, we'll suggest Speed as the universal strong stat.
+                if (!substatKeys.includes('speed')) targetReplace = 'Speed';
+                else targetReplace = isOffenseDominant ? 'Crit Chance%' : 'Eff Resistance%';
+            }
+
+
+            // Final check: If the stat to remove is a Flat stat, always recommend replacing it with its % counterpart
+            if (statToRemove.startsWith('flat_')) {
+                const percentStat = statToRemove.replace('flat_', '');
+                if (!substatKeys.includes(percentStat) && STAT_NAMES[percentStat]) {
+                    targetReplace = STAT_NAMES[percentStat].replace('%', '');
+                } else if (targetReplace === '') {
+                    targetReplace = 'Speed'; // Best universal option
+                }
+            }
+            
+            return {
+                remove: STAT_NAMES[statToRemove],
+                replace: targetReplace
+            };
+        }
+
+        // --- MAIN FUNCTION ---
+        
+        function calculateGS() {
+            const gearType = document.getElementById('gearType').value;
+            const mainStat = document.getElementById('mainStat').value;
+            const enhLevel = parseInt(document.getElementById('enhLevel').value);
+            
+            const rawStats = {};
+            const substatDisplayList = [];
+
+            // 1. Gather Substats
+            for (let i = 1; i <= 4; i++) {
+                const nameKey = document.getElementById(`subStat${i}Name`).value;
+                let value = parseFloat(document.getElementById(`subStat${i}Value`).value);
+                
+                if (nameKey && !isNaN(value) && value > 0) {
+                    
+                    // Flat stat values are often huge, we should cap them reasonably to prevent errors
+                    if (nameKey === 'flat_hp') value = Math.min(value, 3000);
+                    else if (nameKey === 'flat_atk') value = Math.min(value, 400);
+                    else if (nameKey === 'flat_def') value = Math.min(value, 300);
+
+                    // Prevent duplicate stats (except for main/substat interaction which is fine)
+                    if (rawStats[nameKey]) {
+                        alert(`Error: Duplicate substat selected: ${STAT_NAMES[nameKey]}. Please select unique substats.`);
+                        document.getElementById('output').innerHTML = '<p style="color:red; font-weight:bold;">Calculation Error: Please check console for details.</p>';
+                        console.error(`Duplicate substat: ${nameKey}`);
+                        return; 
+                    }
+                    
+                    rawStats[nameKey] = value;
+                    substatDisplayList.push({
+                        key: nameKey,
+                        value: value
+                    });
+                }
+            }
+
+            if (substatDisplayList.length < 1) {
+                alert("Please enter at least one substat with a value greater than 0.");
+                return;
+            }
+
+            // 2. Validate Main Stat against Substats
+            if (mainStat !== 'none') {
+                for (const subStat of substatDisplayList) {
+                    if (subStat.key === mainStat) {
+                        alert("Error: Main Stat cannot be the same as a Substat.");
+                        document.getElementById('output').innerHTML = '<p style="color:red; font-weight:bold;">Calculation Error: Main Stat and Substat cannot be the same.</p>';
+                        return;
+                    }
+                }
+            }
+
+            // 3. Calculate GS
+            const totalGS = calculateGearScoreValue(rawStats);
+            
+            // 4. Determine Roll Quality
+            const maxRolls = 5 + Math.floor(enhLevel / 3); // 5 base rolls + 1 roll per +3
+            const theoreticalMaxGS = maxRolls * BASE_MAX_ROLL * STAT_WEIGHTS.base_scaling * 2; // ~16 per roll max, 5 rolls = 80 max L85
+
+            // The actual maximum possible GS is higher because the base max roll is 8% or 4 Speed, and high rolls can be ~9% or 5 Speed.
+            // A more practical comparison is against standard GS tiers.
+
+            let recommendation = "Decent - Usable, but likely fodder unless a specific stat is very high.";
+            let recClass = "rec-decent";
+
+            if (totalGS >= TIER_THRESHOLDS.TOP_END_L85) {
+                recommendation = "GODLIKE! This is a top-tier piece. Reforge immediately.";
+                recClass = "rec-godlike";
+            } else if (totalGS >= TIER_THRESHOLDS.GREAT_L85) {
+                recommendation = "Excellent! High roll piece, definitely worth reforging for endgame content.";
+                recClass = "rec-excellent";
+            } else if (totalGS >= TIER_THRESHOLDS.GOOD_L85) {
+                recommendation = "Good! Solid stats. Worth using on many heroes and a candidate for reforging.";
+                recClass = "rec-good";
+            }
+            
+            // If not fully enhanced, adjust the recommendation context
+            if (enhLevel < 15) {
+                recommendation = `Analysis at +${enhLevel} (${substatDisplayList.length} rolls): ${recommendation}. Keep rolling to +15.`;
+                recClass = "rec-good"; // Default to Good/Safe when incomplete
+            }
+
+            // 5. Build Output
+            let outputText = `<h2>Total Gear Score (GS): ${totalGS.toFixed(2)}</h2>`;
+            
+            if (enhLevel < 15) {
+                 outputText += `<p style="font-style: italic; color: #ff5722;">Note: GS is currently calculated based on +${enhLevel} rolls. The final GS at +15 (before reforge) will be higher.</p>`;
+            }
+
+            // --- STAT BREAKDOWN ---
+            outputText += `<h3>Substat Breakdown:</h3>`;
+            outputText += `<ul>`;
+            substatDisplayList.forEach(item => {
+                const tagClass = getStatTag(item.key);
+                outputText += `<li>
+                    <span class="stat-tag ${tagClass}">${tagClass.replace('tag-', '').toUpperCase()}</span>
+                    <strong>${STAT_NAMES[item.key]}</strong>: ${item.value.toFixed(1)}${item.key !== 'speed' && !item.key.startsWith('flat_') && item.key !== 'sp' && item.key !== 'flat_hp' ? '%' : ''} 
+                    (GS Value: ${(item.value * STAT_WEIGHTS[item.key]).toFixed(1)})
+                </li>`;
+            });
+            outputText += `</ul>`;
+
+            // --- MODIFICATION STONE RECOMMENDATION ---
+            if (enhLevel === 15 || totalGS >= TIER_THRESHOLDS.GREAT_L85) {
+                // Calculate total GS contribution for offense vs defense
+                let offenseGS = 0;
+                let defenseGS = 0;
+                let utilityGS = 0;
+                
+                substatDisplayList.forEach(item => {
+                    const gsValue = item.value * STAT_WEIGHTS[item.key];
+                    if (OFFENSE_STATS.includes(item.key)) offenseGS += gsValue;
+                    else if (DEFENSE_STATS.includes(item.key)) defenseGS += gsValue;
+                    else if (UTILITY_STATS.includes(item.key)) utilityGS += gsValue;
+                });
+                
+                const isOffenseDominant = offenseGS > defenseGS + utilityGS * 0.5; // Offense dominates defense/utility
+                
+                const modAdvice = getModificationAdvice(mainStat, rawStats, isOffenseDominant);
+                
+                if (modAdvice) {
+                    outputText += `<div class="mod-advice">`;
+                    outputText += `<h3>🛠️ Modification Stone Advice:</h3>`;
+                    outputText += `<p>**Action:** Reforge the gear first (if not done), then Modify.</p>`;
+                    outputText += `<p>**Stat to Remove (Lowest GS/Synergy):** <strong>${modAdvice.remove}</strong></p>`;
+                    outputText += `<p>**Target Replacement Stat (High Synergy):** <strong>${modAdvice.replace}</strong></p>`;
+                    outputText += `</div>`;
+                }
+            }
+
+
+            // Display the primary recommendation
+            outputText += `<hr style="margin: 20px 0; border-top: 1px dashed #ccc;">`;
+            outputText += `<h2>--- Overall Recommendation ---</h2>`;
+            outputText += `<div class="recommendation ${recClass}">${recommendation}</div>`;
+            
+            document.getElementById('output').innerHTML = outputText;
+        }
+
+    </script>
+
+</body>
+</html>
